@@ -976,6 +976,14 @@
     </footer>
 
     <script>
+        /* FORCE START AT TOP — prevents browser scroll-restore or #hash jump */
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        window.scrollTo(0, 0);
+        if (location.hash) {
+            history.replaceState(null, '', location.pathname + location.search);
+        }
+        window.addEventListener('load', () => window.scrollTo(0, 0));
+
         /* LOADER */
         let pct = 0;
         const ldFill = document.getElementById('ldFill'), ldPct = document.getElementById('ldPct'), loader = document.getElementById('loader');
